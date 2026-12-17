@@ -54,7 +54,7 @@ application {
 }
 
 java {
-    sourceCompatibility = JavaVersion.toVersion("25")
+    sourceCompatibility = JavaVersion.toVersion("21")
 }
 
 
@@ -103,7 +103,7 @@ tasks.withType<io.micronaut.gradle.testresources.StartTestResourcesService>().co
 
 tasks.named<io.micronaut.gradle.docker.MicronautDockerfile>("dockerfile") {
 
-    baseImage = "eclipse-temurin:25-jre"
+    baseImage = "eclipse-temurin:21-jre"
 }
 
 

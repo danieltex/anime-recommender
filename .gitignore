@@ -14,3 +14,5 @@ build/
 # Tooling
 .idea/
 .DS_Store
+# Full catalog dump (58MB, download separately; the sample fixture lives in backend/src/main/resources/fixtures)
+/data/
