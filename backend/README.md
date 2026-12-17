@@ -1,8 +1,8 @@
-## Micronaut 5.2.10 Documentation
+## Micronaut 4.10.14 Documentation
 
-- [User Guide](https://docs.micronaut.io/5.2.10/guide/index.html)
-- [API Reference](https://docs.micronaut.io/5.2.10/api/index.html)
-- [Configuration Reference](https://docs.micronaut.io/5.2.10/guide/configurationreference.html)
+- [User Guide](https://docs.micronaut.io/4.10.14/guide/index.html)
+- [API Reference](https://docs.micronaut.io/4.10.14/api/index.html)
+- [Configuration Reference](https://docs.micronaut.io/4.10.14/guide/configurationreference.html)
 - [Micronaut Guides](https://guides.micronaut.io/index.html)
 ---
 

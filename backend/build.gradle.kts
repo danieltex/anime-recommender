@@ -2,10 +2,10 @@ plugins {
     id("org.jetbrains.kotlin.jvm") version "2.3.21"
     id("org.jetbrains.kotlin.plugin.allopen") version "2.3.21"
     id("com.google.devtools.ksp") version "2.3.7"
-    id("io.micronaut.application") version "5.0.2"
-    id("com.gradleup.shadow") version "9.4.1"
-    id("io.micronaut.test-resources") version "5.0.2"
-    id("io.micronaut.aot") version "5.0.2"
+    id("io.micronaut.application") version "4.6.2"
+    id("com.gradleup.shadow") version "8.3.9"
+    id("io.micronaut.test-resources") version "4.6.2"
+    id("io.micronaut.aot") version "4.6.2"
 }
 
 version = "0.1"
@@ -22,7 +22,7 @@ dependencies {
     ksp("io.micronaut.data:micronaut-data-processor")
     ksp("io.micronaut:micronaut-http-validation")
     ksp("io.micronaut.openapi:micronaut-openapi")
-    ksp("io.micronaut.security:micronaut-security-processor")
+    ksp("io.micronaut.security:micronaut-security-annotations")
     ksp("io.micronaut.serde:micronaut-serde-processor")
     ksp("io.micronaut.validation:micronaut-validation-processor")
     implementation("io.micronaut:micronaut-http-client")
@@ -41,9 +41,9 @@ dependencies {
     runtimeOnly("ch.qos.logback:logback-classic")
     runtimeOnly("org.flywaydb:flyway-database-postgresql")
     runtimeOnly("org.postgresql:postgresql")
-    runtimeOnly("tools.jackson.module:jackson-module-kotlin")
+    runtimeOnly("com.fasterxml.jackson.module:jackson-module-kotlin")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    aotPlugins(platform("io.micronaut.platform:micronaut-platform:5.2.10"))
+    aotPlugins(platform("io.micronaut.platform:micronaut-platform:${project.property("micronautVersion")}"))
     aotPlugins("io.micronaut.security:micronaut-security-aot")
 }
 
@@ -55,19 +55,19 @@ application {
 
 java {
     sourceCompatibility = JavaVersion.toVersion("21")
+    targetCompatibility = JavaVersion.toVersion("21")
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
+    }
 }
 
 
 
 
 graalvmNative.toolchainDetection = false
-graalvmNative {
-    binaries {
-        all {
-            buildArgs.add("-H:+SharedArenaSupport")
-        }
-    }
-}
 
 
 
@@ -78,9 +78,6 @@ micronaut {
     processing {
         incremental(true)
         annotations("io.github.danieltex.animerecommender.*")
-    }
-    testResources {
-        version = "4.0.0"
     }
     aot {
         // Please review carefully the optimizations enabled below
@@ -112,10 +109,6 @@ tasks.named<io.micronaut.gradle.docker.MicronautDockerfile>("dockerfile") {
 
 
 
-// https://docs.gradle.org/current/userguide/upgrading_major_version_9.html#test_task_fails_when_no_tests_are_discovered
-tasks.withType<AbstractTestTask>().configureEach {
-    failOnNoDiscoveredTests = false
-}
 
 
 
